@@ -25,3 +25,11 @@ booking1 = Booking(
 
 print(booking1.spot.spot_id, booking1.start_time, booking1.end_time)
 print(booking1.end_time - booking1.start_time)
+
+def is_overlapping(start1, end1, start2, end2):
+    return start1 < end2 and start2 < end1
+
+print(is_overlapping(
+    datetime(2026, 12, 23, 14, 0), datetime(2026, 12, 23, 15, 0),
+    datetime(2026, 12, 23, 18, 00), datetime(2026, 12, 23, 19, 00),
+))
