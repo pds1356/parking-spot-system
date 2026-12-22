@@ -29,7 +29,14 @@ print(booking1.end_time - booking1.start_time)
 def is_overlapping(start1, end1, start2, end2):
     return start1 < end2 and start2 < end1
 
-print(is_overlapping(
-    datetime(2026, 12, 23, 14, 0), datetime(2026, 12, 23, 15, 0),
-    datetime(2026, 12, 23, 18, 00), datetime(2026, 12, 23, 19, 00),
-))
+bookings = [booking1]
+
+def can_book(spot, start_time, end_time):
+    for booking in bookings:
+        if booking.spot == spot and is_overlapping(
+            booking.start_time, booking.end_time, start_time, end_time
+        ):
+            return False
+    return True
+
+print(can_book(spot2, datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
