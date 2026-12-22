@@ -39,4 +39,13 @@ def can_book(spot, start_time, end_time):
             return False
     return True
 
-print(can_book(spot2, datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
+def book_spot(spot, start_time, end_time):
+    if not can_book(spot, start_time, end_time):
+        return "Spot not available"
+    new_booking = Booking(spot, start_time, end_time)
+    bookings.append(new_booking)
+    return "Booking confirmed"
+
+print(book_spot(spot1, datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
+print(book_spot(spot1, datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 16, 0)))
+print(book_spot(spot1, datetime(2026, 12, 23, 15, 30), datetime(2026, 12, 23, 16, 30)))
