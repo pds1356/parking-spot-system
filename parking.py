@@ -46,6 +46,16 @@ def book_spot(spot, start_time, end_time):
     bookings.append(new_booking)
     return "Booking confirmed"
 
-print(book_spot(spot1, datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
-print(book_spot(spot1, datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 16, 0)))
-print(book_spot(spot1, datetime(2026, 12, 23, 15, 30), datetime(2026, 12, 23, 16, 30)))
+
+spots = [spot1, spot2]
+
+def find_free_spot(start_time, end_time):
+    for spot in spots:
+        if can_book(spot, start_time, end_time):
+            return spot
+    return None
+
+book_spot(spot2, datetime(2026, 12, 23, 14, 0), datetime(2026, 12, 23, 15, 0))
+
+print(find_free_spot(datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
+#print(free.spot_id)
