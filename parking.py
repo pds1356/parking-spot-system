@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime import datetime, timedelta
+import math
 
 class ParkingSpot:
     def __init__(self, spot_id, vehicle_type):
@@ -67,5 +68,14 @@ def handle_overstay(overstaying_booking, expected_exit):
             return "Moved booking to " + new_spot.spot_id
     return "No booking affected"
 
-book_spot(spot1, datetime(2026, 12, 23, 18, 0), datetime(2026, 12, 23, 19, 0))
-print(handle_overstay(booking1, datetime(2026, 12, 23, 15, 20)))
+def calculate_overstay_fee(end_time, exit_time):
+    overstay = exit_time - end_time
+    if overstay <= timedelta(0):
+        return 0
+    minutes = overstay.total_seconds()/60
+    blocks = math.ceil(minutes/15)
+    return blocks * 50
+
+print(calculate_overstay_fee(datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 0)))
+print(calculate_overstay_fee(datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 15)))
+print(calculate_overstay_fee(datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 16)))
