@@ -55,7 +55,17 @@ def find_free_spot(start_time, end_time):
             return spot
     return None
 
-book_spot(spot2, datetime(2026, 12, 23, 14, 0), datetime(2026, 12, 23, 15, 0))
+def handle_overstay(overstaying_booking, expected_exit):
+    for booking in bookings:
+        if booking.spot == overstaying_booking.spot and is_overlapping(
+            booking.start_time, booking.end_time, overstaying_booking.end_time,
+            expected_exit):
+            new_spot = find_free_spot(booking.start_time, booking.end_time)
+            if new_spot is None:
+                return "No spot available, refund needed"
+            booking.spot = new_spot
+            return "Moved booking to " + new_spot.spot_id
+    return "No booking affected"
 
-print(find_free_spot(datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
-#print(free.spot_id)
+book_spot(spot1, datetime(2026, 12, 23, 18, 0), datetime(2026, 12, 23, 19, 0))
+print(handle_overstay(booking1, datetime(2026, 12, 23, 15, 20)))
