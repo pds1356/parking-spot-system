@@ -1,7 +1,8 @@
 from datetime import datetime
 from fastapi import FastAPI
 from pydantic import BaseModel
-from parking import spots, book_spot, bookings
+import database
+from parking import spots, book_spot
 
 app = FastAPI()
 
@@ -32,10 +33,10 @@ def create_booking(request: BookingRequest):
 @app.get("/bookings")
 def get_bookings():
     result = []
-    for booking in bookings:
+    for spot_id, start_text, end_text in database.get_bookings():
         result.append({
-            "spot_id": booking.spot.spot_id,
-            "start_time": booking.start_time,
-            "end_time": booking.end_time
+            "spot_id": spot_id,
+            "start_time": start_text,
+            "end_time": end_text
         })
     return result
