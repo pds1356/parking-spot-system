@@ -6,8 +6,9 @@ class ParkingSpot:
         self.spot_id = spot_id
         self.vehicle_type = vehicle_type
 
-spot1 = ParkingSpot('A1',"Car")
-spot2 = ParkingSpot('B1', "Bike")
+spot1 = ParkingSpot('A1',"car")
+spot2 = ParkingSpot('B1', "bike")
+spot3 = ParkingSpot('A2', "car")
 
 print(spot1.spot_id, spot1.vehicle_type)
 print(spot2.spot_id, spot2.vehicle_type)
@@ -24,8 +25,8 @@ booking1 = Booking(
     datetime(2026, 12, 23, 15, 0)
 )
 
-print(booking1.spot.spot_id, booking1.start_time, booking1.end_time)
-print(booking1.end_time - booking1.start_time)
+#print(booking1.spot.spot_id, booking1.start_time, booking1.end_time)
+#print(booking1.end_time - booking1.start_time)
 
 def is_overlapping(start1, end1, start2, end2):
     return start1 < end2 and start2 < end1
@@ -48,7 +49,7 @@ def book_spot(spot, start_time, end_time):
     return "Booking confirmed"
 
 
-spots = [spot1, spot2]
+spots = [spot1, spot2, spot3]
 
 def find_free_spot(start_time, end_time):
     for spot in spots:
@@ -75,7 +76,3 @@ def calculate_overstay_fee(end_time, exit_time):
     minutes = overstay.total_seconds()/60
     blocks = math.ceil(minutes/15)
     return blocks * 50
-
-print(calculate_overstay_fee(datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 0)))
-print(calculate_overstay_fee(datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 15)))
-print(calculate_overstay_fee(datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 16)))
