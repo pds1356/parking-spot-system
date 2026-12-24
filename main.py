@@ -1,7 +1,7 @@
 from datetime import datetime
 from fastapi import FastAPI
 from pydantic import BaseModel
-from parking import spots, book_spot
+from parking import spots, book_spot, bookings
 
 app = FastAPI()
 
@@ -29,3 +29,13 @@ def create_booking(request: BookingRequest):
             return {"message": message}
     return {"message": "Spot not found"}
 
+@app.get("/bookings")
+def get_bookings():
+    result = []
+    for booking in bookings:
+        result.append({
+            "spot_id": booking.spot.spot_id,
+            "start_time": booking.start_time,
+            "end_time": booking.end_time
+        })
+    return result
