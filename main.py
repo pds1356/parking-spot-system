@@ -1,5 +1,5 @@
 from datetime import datetime
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import database
 from parking import spots, book_spot, handle_overstay, calculate_overstay_fee
@@ -24,6 +24,8 @@ class BookingRequest(BaseModel):
 
 @app.post("/bookings")
 def create_booking(request: BookingRequest):
+    if request.end_time <= request.start_time:
+        raise HTTPException(status_code=400, detail="End time must be after start time")
     for spot in spots:
         if spot.spot_id == request.spot_id:
             message = book_spot(spot, request.start_time, request.end_time)
