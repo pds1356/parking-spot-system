@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 import math
-from database import create_table, get_bookings, save_booking
+from database import create_table, get_bookings, save_booking, get_bookings_with_id, update_booking_spot
 
 create_table()
 
@@ -57,16 +57,17 @@ def find_free_spot(start_time, end_time):
             return spot
     return None
 
-def handle_overstay(overstaying_booking, expected_exit):
-    for booking in bookings:
-        if booking.spot == overstaying_booking.spot and is_overlapping(
-            booking.start_time, booking.end_time, overstaying_booking.end_time,
-            expected_exit):
-            new_spot = find_free_spot(booking.start_time, booking.end_time)
+def handle_overstay(spot_id, original_end, expected_exit):
+    for booking_id, row_spot_id, start_text, end_text in get_bookings_with_id():
+        start = datetime.fromisoformat(start_text)
+        end = datetime.fromisoformat(end_text)
+        if row_spot_id == spot_id and is_overlapping(
+            start, end, original_end, expected_exit):
+            new_spot = find_free_spot(start, end)
             if new_spot is None:
                 return "No spot available, refund needed"
-            booking.spot = new_spot
-            return "Moved booking to " + new_spot.spot_id
+            update_booking_spot(booking_id, new_spot.spot_id)
+            return "Moved booking " + str(booking_id) + " to " + new_spot.spot_id
     return "No booking affected"
 
 def calculate_overstay_fee(end_time, exit_time):
@@ -78,7 +79,4 @@ def calculate_overstay_fee(end_time, exit_time):
     return blocks * 50
 
 if __name__ == "__main__":
-    print(book_spot(spot1, datetime(2026, 12, 23, 14, 0), datetime(2026, 12, 23, 15, 0)))
-    print(book_spot(spot1, datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
-    print(book_spot(spot1, datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 16, 0)))
-    print(book_spot(spot2, datetime(2026, 12, 23, 14, 30), datetime(2026, 12, 23, 15, 30)))
+    print(handle_overstay("A1", datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 20)))
