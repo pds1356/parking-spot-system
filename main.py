@@ -2,7 +2,7 @@ from datetime import datetime
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import database
-from parking import spots, book_spot, handle_overstay, calculate_overstay_fee
+from parking import spots, book_spot, can_book, handle_overstay, calculate_overstay_fee
 
 app = FastAPI()
 
@@ -28,9 +28,11 @@ def create_booking(request: BookingRequest):
         raise HTTPException(status_code=400, detail="End time must be after start time")
     for spot in spots:
         if spot.spot_id == request.spot_id:
+            if not can_book(spot, request.start_time, request.end_time):
+                raise HTTPException(status_code=409, detail="Spot not available")
             message = book_spot(spot, request.start_time, request.end_time)
             return {"message": message}
-    return {"message": "Spot not found"}
+    raise HTTPException(status_code=404, detail="Spot not found")
 
 @app.get("/bookings")
 def get_bookings():
@@ -60,5 +62,5 @@ def report_overstay(request: OverstayRequest):
 def cancel_booking(booking_id: int):
     deleted = database.delete_booking(booking_id)
     if deleted == 0:
-        return {"message": "Booking not found"}
+        raise HTTPException(status_code=404, detail="Booking not found")
     return {"message": "Booking cancelled"}
