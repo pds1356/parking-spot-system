@@ -34,7 +34,29 @@ def get_bookings():
     connection.close
     return rows
 
+def get_bookings_with_id():
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    cursor.execute("SELECT id, spot_id, start_time, end_time FROM bookings")
+    rows = cursor.fetchall()
+    connection.close()
+    return rows
+
+def update_booking_spot(booking_id, new_spot_id):
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    cursor.execute(
+        "UPDATE bookings SET spot_id = ? WHERE id = ?",
+        (new_spot_id, booking_id),
+    )
+    connection.commit()
+    connection.close()
+
 if __name__ == "__main__":
-    create_table()
-    save_booking("A1", "2026-12-23T14:00:00", "2026-12-23T15:00:00")
-    print(get_bookings())
+    rows = get_bookings_with_id()
+    print(rows)
+    last_id = rows[-1][0]
+    update_booking_spot(last_id, "B1")
+    print(get_bookings_with_id())
+    update_booking_spot(last_id, "A1")
+    print(get_bookings_with_id())
