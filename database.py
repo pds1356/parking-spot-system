@@ -52,6 +52,15 @@ def update_booking_spot(booking_id, new_spot_id):
     connection.commit()
     connection.close()
 
+def delete_booking(booking_id):
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    cursor.execute("DELETE FROM bookings WHERE id = ?", (booking_id,))
+    deleted = cursor.rowcount
+    connection.commit()
+    connection.close()
+    return deleted
+
 if __name__ == "__main__":
     rows = get_bookings_with_id()
     print(rows)

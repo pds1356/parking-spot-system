@@ -33,8 +33,9 @@ def create_booking(request: BookingRequest):
 @app.get("/bookings")
 def get_bookings():
     result = []
-    for spot_id, start_text, end_text in database.get_bookings():
+    for booking_id, spot_id, start_text, end_text in database.get_bookings_with_id():
         result.append({
+            "id": booking_id,
             "spot_id": spot_id,
             "start_time": start_text,
             "end_time": end_text
@@ -52,3 +53,10 @@ def report_overstay(request: OverstayRequest):
     action = handle_overstay(request.spot_id, request.end_time, request.exit_time)
     fee = calculate_overstay_fee(request.end_time, request.exit_time)
     return {"action": action, "fee": fee}
+
+@app.delete("/bookings/{booking_id}")
+def cancel_booking(booking_id: int):
+    deleted = database.delete_booking(booking_id)
+    if deleted == 0:
+        return {"message": "Booking not found"}
+    return {"message": "Booking cancelled"}
