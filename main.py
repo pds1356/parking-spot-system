@@ -2,7 +2,7 @@ from datetime import datetime
 from fastapi import FastAPI
 from pydantic import BaseModel
 import database
-from parking import spots, book_spot
+from parking import spots, book_spot, handle_overstay, calculate_overstay_fee
 
 app = FastAPI()
 
@@ -40,3 +40,15 @@ def get_bookings():
             "end_time": end_text
         })
     return result
+
+class OverstayRequest(BaseModel):
+    spot_id: str
+    end_time: datetime
+    exit_time: datetime
+
+
+@app.post("/overstay")
+def report_overstay(request: OverstayRequest):
+    action = handle_overstay(request.spot_id, request.end_time, request.exit_time)
+    fee = calculate_overstay_fee(request.end_time, request.exit_time)
+    return {"action": action, "fee": fee}
