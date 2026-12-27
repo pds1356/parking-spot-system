@@ -42,3 +42,35 @@ Python, FastAPI, SQLite, pytest
    ```
 
 The database file is created automatically on first run, with three starting spots (A1, B1, A2).
+
+## API endpoints
+
+| Method | Path | Description | Status codes |
+|---|---|---|---|
+| GET | `/` | Health check | 200 |
+| GET | `/spots` | List all parking spots | 200 |
+| GET | `/bookings` | List all bookings, with their ids | 200 |
+| POST | `/bookings` | Create a booking | 200, 400 (end not after start), 404 (unknown spot), 409 (spot already booked) |
+| DELETE | `/bookings/{booking_id}` | Cancel a booking | 200, 404 (unknown booking) |
+| GET | `/availability?start_time=...&end_time=...` | List the spots free for a time window | 200, 400 (end not after start) |
+| POST | `/overstay` | Report a late exit: moves the affected booking and returns the overstay fee | 200 |
+
+### Example: create a booking
+
+`POST /bookings`
+
+```json
+{
+  "spot_id": "A1",
+  "start_time": "2026-12-23T14:00:00",
+  "end_time": "2026-12-23T15:00:00"
+}
+```
+
+Response:
+
+```json
+{ "message": "Booking confirmed" }
+```
+
+Sending the same request again returns `409` with `"Spot not available"`.
