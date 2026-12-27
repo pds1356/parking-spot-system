@@ -1,7 +1,11 @@
+import os
+
+DB_FILE = os.environ.get("PARKING_DB", "parking.db")
+
 import sqlite3
 
 def create_table():
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -17,7 +21,7 @@ def create_table():
     connection.close()
 
 def save_booking(spot_id, start_time, end_time):
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute(
         "INSERT INTO bookings (spot_id, start_time, end_time) VALUES (?, ?, ?)",
@@ -27,7 +31,7 @@ def save_booking(spot_id, start_time, end_time):
     connection.close()
 
 def get_bookings():
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute("SELECT spot_id, start_time, end_time FROM bookings")
     rows = cursor.fetchall()
@@ -35,7 +39,7 @@ def get_bookings():
     return rows
 
 def get_bookings_with_id():
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute("SELECT id, spot_id, start_time, end_time FROM bookings")
     rows = cursor.fetchall()
@@ -43,7 +47,7 @@ def get_bookings_with_id():
     return rows
 
 def update_booking_spot(booking_id, new_spot_id):
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute(
         "UPDATE bookings SET spot_id = ? WHERE id = ?",
@@ -53,7 +57,7 @@ def update_booking_spot(booking_id, new_spot_id):
     connection.close()
 
 def delete_booking(booking_id):
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute("DELETE FROM bookings WHERE id = ?", (booking_id,))
     deleted = cursor.rowcount
@@ -62,7 +66,7 @@ def delete_booking(booking_id):
     return deleted
 
 def create_spots_table():
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS spots (
@@ -75,7 +79,7 @@ def create_spots_table():
 
 
 def add_spot(spot_id, vehicle_type):
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute(
         "INSERT INTO spots (spot_id, vehicle_type) VALUES (?, ?)",
@@ -86,7 +90,7 @@ def add_spot(spot_id, vehicle_type):
 
 
 def get_all_spots():
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     cursor.execute("SELECT spot_id, vehicle_type FROM spots")
     rows = cursor.fetchall()
@@ -94,7 +98,7 @@ def get_all_spots():
     return rows
 def seed_spots():
     starting_spots = [("A1", "car"), ("B1", "bike"), ("B2", "bike")]
-    connection = sqlite3.connect("parking.db")
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     for spot_id, vehicle_type in starting_spots:
         cursor.execute(

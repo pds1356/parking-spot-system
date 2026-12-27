@@ -2,3 +2,5 @@ venv/
 notes/
 __pycache__/
 parking.db
+test_parking.db
+.pytest_cache/
