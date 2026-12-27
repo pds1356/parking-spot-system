@@ -14,3 +14,31 @@ A REST API for reserving parking spots by time window. It prevents double bookin
 ## Tech stack
 
 Python, FastAPI, SQLite, pytest
+
+## Getting started
+
+1. Clone the repository:
+   ```
+   git clone https://github.com/pds1356/parking-spot-system.git
+   cd parking-spot-system
+   ```
+2. Create and activate a virtual environment (Windows PowerShell):
+   ```
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+3. Install the dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+4. Start the server:
+   ```
+   fastapi dev main.py
+   ```
+5. Open http://127.0.0.1:8000/docs to try the endpoints.
+6. Run the tests:
+   ```
+   pytest
+   ```
+
+The database file is created automatically on first run, with three starting spots (A1, B1, A2).
