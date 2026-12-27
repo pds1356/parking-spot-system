@@ -1,17 +1,22 @@
 from datetime import datetime, timedelta
 import math
-from database import create_table, get_bookings, save_booking, get_bookings_with_id, update_booking_spot
+from database import (
+    create_table, create_spots_table, seed_spots, get_all_spots,
+    get_bookings, save_booking, get_bookings_with_id, update_booking_spot,
+)
 
 create_table()
+create_spots_table()
+seed_spots()
 
 class ParkingSpot:
     def __init__(self, spot_id, vehicle_type):
         self.spot_id = spot_id
         self.vehicle_type = vehicle_type
 
-spot1 = ParkingSpot('A1',"car")
-spot2 = ParkingSpot('B1', "bike")
-spot3 = ParkingSpot('A2', "car")
+spots = []
+for spot_id, vehicle_type in get_all_spots():
+    spots.append(ParkingSpot(spot_id, vehicle_type))
 
 
 class Booking:
@@ -20,17 +25,11 @@ class Booking:
         self.start_time = start_time
         self.end_time = end_time
 
-booking1 = Booking(
-    spot1,
-    datetime(2026, 12, 23, 14, 0),
-    datetime(2026, 12, 23, 15, 0)
-)
 
 
 def is_overlapping(start1, end1, start2, end2):
     return start1 < end2 and start2 < end1
 
-bookings = [booking1]
 
 def can_book(spot, start_time, end_time):
     for spot_id, start_text, end_text in get_bookings():
@@ -49,7 +48,6 @@ def book_spot(spot, start_time, end_time):
     return "Booking confirmed"
 
 
-spots = [spot1, spot2, spot3]
 
 def find_free_spot(start_time, end_time):
     for spot in spots:
@@ -85,5 +83,7 @@ def calculate_overstay_fee(end_time, exit_time):
     blocks = math.ceil(minutes/15)
     return blocks * 50
 
+
 if __name__ == "__main__":
-    print(handle_overstay("A1", datetime(2026, 12, 23, 15, 0), datetime(2026, 12, 23, 15, 20)))
+    for spot in spots:
+        print(spot.spot_id, spot.vehicle_type)

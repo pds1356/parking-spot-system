@@ -92,11 +92,18 @@ def get_all_spots():
     rows = cursor.fetchall()
     connection.close()
     return rows
+def seed_spots():
+    starting_spots = [("A1", "car"), ("B1", "bike"), ("B2", "bike")]
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    for spot_id, vehicle_type in starting_spots:
+        cursor.execute(
+            "INSERT OR IGNORE INTO spots (spot_id, vehicle_type) VALUES (?, ?)",
+            (spot_id, vehicle_type),
+        )
+    connection.commit()
+    connection.close()
 
 if __name__ == "__main__":
-    create_spots_table()
-    print(get_all_spots())
-    add_spot("A1", "car")
-    add_spot("B1", "bike")
-    add_spot("A2", "car")
-    print(get_all_spots())
+    if __name__ == "__main__":
+        print(get_all_spots())
