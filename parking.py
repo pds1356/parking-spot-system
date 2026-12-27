@@ -57,6 +57,13 @@ def find_free_spot(start_time, end_time):
             return spot
     return None
 
+def get_free_spots(start_time, end_time):
+    free = []
+    for spot in spots:
+        if can_book(spot, start_time, end_time):
+            free.append(spot)
+    return free
+
 def handle_overstay(spot_id, original_end, expected_exit):
     for booking_id, row_spot_id, start_text, end_text in get_bookings_with_id():
         start = datetime.fromisoformat(start_text)
