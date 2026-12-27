@@ -61,11 +61,42 @@ def delete_booking(booking_id):
     connection.close()
     return deleted
 
+def create_spots_table():
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS spots (
+        spot_id TEXT PRIMARY KEY,
+        vehicle_type TEXT NOT NULL
+    )
+    """)
+    connection.commit()
+    connection.close()
+
+
+def add_spot(spot_id, vehicle_type):
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    cursor.execute(
+        "INSERT INTO spots (spot_id, vehicle_type) VALUES (?, ?)",
+        (spot_id, vehicle_type),
+    )
+    connection.commit()
+    connection.close()
+
+
+def get_all_spots():
+    connection = sqlite3.connect("parking.db")
+    cursor = connection.cursor()
+    cursor.execute("SELECT spot_id, vehicle_type FROM spots")
+    rows = cursor.fetchall()
+    connection.close()
+    return rows
+
 if __name__ == "__main__":
-    rows = get_bookings_with_id()
-    print(rows)
-    last_id = rows[-1][0]
-    update_booking_spot(last_id, "B1")
-    print(get_bookings_with_id())
-    update_booking_spot(last_id, "A1")
-    print(get_bookings_with_id())
+    create_spots_table()
+    print(get_all_spots())
+    add_spot("A1", "car")
+    add_spot("B1", "bike")
+    add_spot("A2", "car")
+    print(get_all_spots())
